@@ -1,0 +1,154 @@
+/* About.css */
+
+.about {
+    background: var(--color-bg);
+}
+
+/* Section header centered */
+.about__header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.about__header .section-subtitle {
+    margin: 0 auto;
+}
+
+/* Two-column grid: cards | info */
+.about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+/* Role cards column */
+.about__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.about__role-card {
+    padding: 2rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.about__role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+}
+
+.about__role-card--dev:hover {
+    border-color: var(--color-accent);
+}
+
+.about__role-card--fitness:hover {
+    border-color: var(--color-accent-2);
+}
+
+.about__role-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.about__role-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text);
+}
+
+.about__role-card--fitness h3 {
+    color: var(--color-accent-2);
+}
+
+.about__role-card--dev h3 {
+    color: var(--color-accent);
+}
+
+.about__role-card p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.about__role-card strong {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+/* Info column */
+.about__info {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+}
+
+.about__info-title {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-accent);
+}
+
+.about__info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 2rem;
+}
+
+.about__info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(108, 99, 255, 0.08);
+    gap: 1rem;
+}
+
+.about__info-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.about__info-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-dim);
+    white-space: nowrap;
+}
+
+.about__info-value {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    text-align: right;
+}
+
+.about__info-link {
+    font-size: 0.9rem;
+    color: var(--color-accent);
+    text-align: right;
+    transition: color var(--transition);
+}
+
+.about__info-link:hover {
+    color: var(--color-accent-2);
+}
+
+.about__contact-btn {
+    width: 100%;
+    justify-content: center;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+    .about__grid {
+        grid-template-columns: 1fr;
+    }
+}

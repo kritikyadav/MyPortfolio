@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Project Guide – Kritik Yadav</title>
+    <style>
+        /* ── Reset & Base ─────────────────────────────────────────── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface2: #1a1a28;
+            --border: rgba(108, 99, 255, .18);
+            --accent: #6c63ff;
+            --accent2: #ff6b6b;
+            --green: #4ade80;
+            --text: #e8e8f0;
+            --muted: #8b8ba7;
+            --dim: #555575;
+            --radius: 10px;
+            --trans: .25s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--surface);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 99px;
+        }
+
+        /* ── Layout ─────────────────────────────────────────────── */
+        .shell {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* ── Sidebar ─────────────────────────────────────────────── */
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: .25rem;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-logo .badge {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: .85rem;
+            color: #fff;
+        }
+
+        .sidebar-logo span {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .sidebar-logo small {
+            display: block;
+            font-size: .7rem;
+            color: var(--muted);
+        }
+
+        .nav-group {
+            margin-top: 1rem;
+        }
+
+        .nav-group-label {
+            font-size: .65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: var(--dim);
+            padding: .25rem .5rem;
+            margin-bottom: .25rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .45rem .75rem;
+            border-radius: 7px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .875rem;
+            transition: all var(--trans);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(108, 99, 255, .12);
+            color: var(--accent);
+        }
+
+        .nav-link .icon {
+            width: 16px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        /* ── Main ──────────────────────────────────────────────── */
+        .main {
+            padding: 2.5rem clamp(1.5rem, 4vw, 3.5rem);
+            max-width: 920px;
+        }
+
+        /* ── Sections ─────────────────────────────────────────── */
+        section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 2rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin-bottom: .35rem;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        h3 {
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: .5rem;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 99px;
+            padding: .2rem .75rem;
+            font-size: .75rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero-tag .dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 6px rgba(74, 222, 128, .8);
+        }
+
+        p {
+            color: var(--muted);
+            margin-bottom: .75rem;
+        }
+
+        p strong {
+            color: var(--text);
+        }
+
+        /* ── Divider ─────────────────────────────────────────── */
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 2rem 0;
+        }
+
+        /* ── Cards ─────────────────────────────────────────────── */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card:hover {
+            border-color: rgba(108, 99, 255, .4);
+        }
+
+        /* ── Flow diagram rows ─────────────────────────────────── */
+        .flow {
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+        }
+
+        .flow-row {
+            display: flex;
+            align-items: stretch;
+            gap: .75rem;
+        }
+
+        .flow-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: .3rem;
+        }
+
+        .flow-connector .vline {
+            width: 2px;
+            flex: 1;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            margin-top: 4px;
+        }
+
+        .flow-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(108, 99, 255, .6);
+        }
+
+        .flow-dot.green {
+            background: var(--green);
+            box-shadow: 0 0 10px rgba(74, 222, 128, .6);
+        }
+
+        .flow-dot.coral {
+            background: var(--accent2);
+            box-shadow: 0 0 10px rgba(255, 107, 107, .5);
+        }
+
+        .flow-card {
+            flex: 1;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: .9rem 1.1rem;
+            transition: border-color var(--trans), transform var(--trans);
+        }
+
+        .flow-card:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .flow-card h4 {
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: .2rem;
+        }
+
+        .flow-card p {
+            font-size: .8rem;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .flow-card code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: .75rem;
+            color: var(--accent);
+            background: rgba(108, 99, 255, .1);
+            padding: .05rem .3rem;
+            border-radius: 4px;
+        }
+
+        /* ── File tree ─────────────────────────────────────────── */
+        .file-tree {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: .8rem;
+            line-height: 2;
+        }
+
+        .file-tree .dir {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .file-tree .file {
+            color: var(--muted);
+        }
+
+        .file-tree .note {
+            color: var(--dim);
+            font-style: italic;
+        }
+
+        .file-tree .entry {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        /* ── Code blocks ──────────────────────────────────────── */
+        pre {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.1rem 1.25rem;
+            overflow-x: auto;
+            font-size: .8rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: var(--text);
+        }
+
+        .kw {
+            color: #c792ea;
+        }
+
+        .str {
+            color: var(--green);
+        }
+
+        .cm {
+            color: var(--dim);
+        }
+
+        .fn {
+            color: #82b1ff;
+        }
+
+        /* ── Step list ─────────────────────────────────────────── */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 36px 1fr;
+            gap: .75rem;
+            align-items: start;
+        }
+
+        .step-num {
+            width: 36px;
+            height: 36px;
+            background: rgba(108, 99, 255, .15);
+            border: 1px solid rgba(108, 99, 255, .3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .8rem;
+            font-weight: 800;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .step-body h4 {
+            font-size: .9rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: .3rem;
+        }
+
+        .step-body p {
+            font-size: .85rem;
+            color: var(--muted);
+            margin: 0 0 .4rem;
+        }
+
+        .step-body pre {
+            margin-top: .4rem;
+        }
+
+        /* ── Table ─────────────────────────────────────────────── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+        }
+
+        th,
+        td {
+            padding: .65rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: .85rem;
+        }
+
+        th {
+            color: var(--dim);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: .7rem;
+            letter-spacing: .08em;
+        }
+
+        td {
+            color: var(--muted);
+        }
+
+        td:first-child,
+        td code {
+            color: var(--accent);
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, .02);
+        }
+
+        /* ── Inline tags ─────────────────────────────────────────*/
+        .tag {
+            display: inline-block;
+            font-size: .7rem;
+            font-weight: 600;
+            padding: .15rem .55rem;
+            border-radius: 99px;
+            margin: .15rem;
+        }
+
+        .tag-blue {
+            background: rgba(108, 99, 255, .15);
+            color: var(--accent);
+            border: 1px solid rgba(108, 99, 255, .3);
+        }
+
+        .tag-green {
+            background: rgba(74, 222, 128, .12);
+            color: var(--green);
+            border: 1px solid rgba(74, 222, 128, .3);
+        }
+
+        .tag-coral {
+            background: rgba(255, 107, 107, .12);
+            color: var(--accent2);
+            border: 1px solid rgba(255, 107, 107, .3);
+        }
+
+        /* ── Alert boxes ─────────────────────────────────────────*/
+        .alert {
+            padding: .9rem 1.1rem;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            font-size: .85rem;
+        }
+
+        .alert-info {
+            background: rgba(108, 99, 255, .08);
+            border-left: 3px solid var(--accent);
+            color: var(--muted);
+        }
+
+        .alert-tip {
+            background: rgba(74, 222, 128, .08);
+            border-left: 3px solid var(--green);
+            color: var(--muted);
+        }
+
+        .alert-warn {
+            background: rgba(255, 107, 107, .08);
+            border-left: 3px solid var(--accent2);
+            color: var(--muted);
+        }
+
+        .alert strong {
+            color: var(--text);
+        }
+
+        /* ── Pill row ────────────────────────────────────────────*/
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin-bottom: .75rem;
+        }
+
+        /* ── Responsive ──────────────────────────────────────────*/
+        @media (max-width: 780px) {
+            .shell {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="shell">
+
+        <!-- ══════════════ SIDEBAR ══════════════ -->
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <div class="badge">KY</div>
+                <div>
+                    <span>Project Guide</span>
+                    <small>Kritik Yadav · Portfolio</small>
+                </div>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-label">Overview</div>
+                <a href="#overview" class="nav-link"><span class="icon">🗺️</span> Project Map</a>
+                <a href="#tech" class="nav-link"><span class="icon">⚙️</span> Tech Stack</a>
+                <a href="#quickstart" class="nav-link"><span class="icon">🚀</span> Quick Start</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-label">Code Flow</div>
+                <a href="#frontend-flow" class="nav-link"><span class="icon">🎨</span> Frontend Flow</a>
+                <a href="#backend-flow" class="nav-link"><span class="icon">⚡</span> Backend Flow</a>
+                <a href="#api-flow" class="nav-link"><span class="icon">🔄</span> API Flow</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-label">Database</div>
+                <a href="#db-setup" class="nav-link"><span class="icon">🐘</span> PostgreSQL Setup</a>
+                <a href="#db-access" class="nav-link"><span class="icon">🔍</span> Accessing Data</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-label">Reference</div>
+                <a href="#env-vars" class="nav-link"><span class="icon">🔑</span> Env Variables</a>
+                <a href="#commands" class="nav-link"><span class="icon">💻</span> Dev Commands</a>
+            </div>
+        </nav>
+
+        <!-- ══════════════ MAIN CONTENT ══════════════ -->
+        <main class="main">
+
+            <!-- OVERVIEW ─────────────────────────────────────────── -->
+            <section id="overview">
+                <div class="hero-tag">
+                    <div class="dot"></div> Running on localhost:5173
+                </div>
+                <h1>Portfolio Project Guide</h1>
+                <p>A complete map of the codebase — where to start reading, how everything connects, and how to set up
+                    PostgreSQL on your machine.</p>
+
+                <div class="divider"></div>
+                <h2>📁 Full File Structure</h2>
+
+                <div class="file-tree">
+                    <div><span class="dir">MyPortfolio/</span></div>
+                    <div>&nbsp;&nbsp;<span
+                            class="dir">client/</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← React (Vite) frontend</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">src/</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="entry">main.jsx</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← 🚪 ENTRY POINT (React mounts here)</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="entry">App.jsx</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← Root component, assembles all sections</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">styles/</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">global.css</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← All colors, fonts, animations, utilities</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">hooks/</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">useScrollReveal.js</span>&nbsp;&nbsp;&nbsp;<span class="note">← Scroll-in
+                            animation for all sections</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">useTypewriter.js</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="note">← Hero
+                            typewriter effect</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">services/</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">api.js</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← Axios instance → talks to backend</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">components/</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="file">Navbar/ Hero/ About/
+                            Skills/</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="file">Experience/ Fitness/
+                            Projects/</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="file">Contact/
+                            Footer/</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="note">← Each has .jsx +
+                            .css</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">index.html</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← HTML shell with SEO meta tags</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">.env</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← VITE_API_URL=http://localhost:5000/api</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">vite.config.js</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← Dev proxy: /api → localhost:5000</span></div>
+                    <div>&nbsp;</div>
+                    <div>&nbsp;&nbsp;<span
+                            class="dir">server/</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← Node.js + Express backend</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="entry">server.js</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← 🚪 ENTRY POINT (starts HTTP server)</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">src/</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">app.js</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← Express app: middleware + routes</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">config/</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">db.js</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← PostgreSQL connection pool</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">routes/</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">contact.js</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← POST /api/contact + validation</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">controllers/</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">contactController.js</span>&nbsp;&nbsp;<span class="note">← Inserts form data
+                            into DB</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">middleware/</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">errorHandler.js</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← Global error catcher</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">db/migrations/</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">001_create_contacts.sql</span>&nbsp;<span class="note">← SQL to create the
+                            contacts table</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="file">.env</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← DB credentials + PORT</span></div>
+                    <div>&nbsp;</div>
+                    <div>&nbsp;&nbsp;<span
+                            class="file">README.md</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← Quick setup guide</span></div>
+                    <div>&nbsp;&nbsp;<span
+                            class="entry">PROJECT_GUIDE.html</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+                            class="note">← 📖 This file!</span></div>
+                </div>
+            </section>
+
+            <!-- TECH STACK ─────────────────────────────────────────── -->
+            <section id="tech">
+                <h2>⚙️ Tech Stack</h2>
+                <table>
+                    <tr>
+                        <th>Layer</th>
+                        <th>Technology</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td>Entry HTML</td>
+                        <td>index.html</td>
+                        <td>Vite's HTML shell — loads main.jsx</td>
+                    </tr>
+                    <tr>
+                        <td>Frontend</td>
+                        <td>React 18 + Vite</td>
+                        <td>All UI components &amp; pages</td>
+                    </tr>
+                    <tr>
+                        <td>Styling</td>
+                        <td>Vanilla CSS</td>
+                        <td>Custom design system in global.css</td>
+                    </tr>
+                    <tr>
+                        <td>HTTP Client</td>
+                        <td>Axios</td>
+                        <td>Calls backend API from Contact form</td>
+                    </tr>
+                    <tr>
+                        <td>Backend</td>
+                        <td>Node.js + Express</td>
+                        <td>REST API server</td>
+                    </tr>
+                    <tr>
+                        <td>Database</td>
+                        <td>PostgreSQL + pg</td>
+                        <td>Stores contact form submissions</td>
+                    </tr>
+                    <tr>
+                        <td>Security</td>
+                        <td>Helmet + CORS + express-validator</td>
+                        <td>HTTP headers, origin, input sanitization</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- QUICK START ─────────────────────────────────────────── -->
+            <section id="quickstart">
+                <h2>🚀 Quick Start (2 terminals)</h2>
+                <div class="alert alert-info">
+                    <strong>Frontend</strong> — open Terminal 1 in <code>client/</code><br>
+                </div>
+                <pre><code><span class="cm"># Terminal 1 – Frontend</span>
+<span class="fn">cd</span> client
+<span class="fn">npm</span> run dev
+<span class="cm"># Opens: http://localhost:5173</span></code></pre>
+
+                <div class="alert alert-tip">
+                    <strong>Backend</strong> — open Terminal 2 in <code>server/</code><br>
+                </div>
+                <pre><code><span class="cm"># Terminal 2 – Backend</span>
+<span class="fn">cd</span> server
+<span class="fn">npm</span> run dev
+<span class="cm"># Runs: http://localhost:5000</span></code></pre>
+
+                <div class="alert alert-warn">
+                    <strong>Note:</strong> The frontend already runs without the backend. You only need the backend
+                    running if you want the <strong>Contact form</strong> to save messages, which also requires
+                    PostgreSQL.
+                </div>
+            </section>
+
+            <!-- FRONTEND FLOW ───────────────────────────────────────── -->
+            <section id="frontend-flow">
+                <h2>🎨 Frontend Code Flow</h2>
+                <p>When you open <strong>http://localhost:5173</strong>, this is the exact order React loads files:</p>
+
+                <div class="flow">
+                    <div class="flow-row">
+                        <div class="flow-connector">
+                            <div class="flow-dot"></div>
+                            <div class="vline"></div>
+                        </div>
+                        <div class="flow-card">
+                            <h4>1. index.html <span class="tag tag-blue">HTML Shell</span></h4>
+                            <p>Browser loads this first. It has <code>&lt;div id="root"&gt;</code> and imports
+                                <code>src/main.jsx</code> as a module.</p>
+                            <p><code>client/index.html</code></p>
+                        </div>
+                    </div>
+
+                    <div class="flow-row">
+                        <div class="flow-connector">
+                            <div class="flow-dot"></div>
+                            <div class="vline"></div>
+                        </div>
+                        <div class="flow-card">
+                            <h4>2. main.jsx <span class="tag tag-blue">React Entry</span></h4>
+                            <p>Calls <code>createRoot()</code> and mounts <code>&lt;App /&gt;</code> into
+                                <code>#root</code>. This is the React bootstrap.</p>
+                            <p><code>client/src/main.jsx</code></p>
+                        </div>
+                    </div>
+
+                    <div class="flow-row">
+                        <div class="flow-connector">
+                            <div class="flow-dot"></div>
+                            <div class="vline"></div>
+                        </div>
+                        <div class="flow-card">
+                            <h4>3. App.jsx <span class="tag tag-blue">Root Component</span></h4>
+                            <p>Imports and arranges all section components in order. Also calls
+                                <code>useScrollReveal()</code> to activate scroll animations globally.</p>
+                            <p>Import order:
+                                <code>global.css → Navbar → Hero → About → Skills → Experience → Fitness → Projects → Contact → Footer</code>
+                            </p>
+                            <p><code>client/src/App.jsx</code></p>
+                        </div>
+                    </div>
+
+                    <div class="flow-row">
+                        <div class="flow-connector">
+                            <div class="flow-dot"></div>
+                            <div class="vline"></div>
+                        </div>
+                        <div class="flow-card">
+                            <h4>4. global.css <span class="tag tag-green">Design System</span></h4>
+                            <p>Loaded once. Defines all <code>--color-*</code> CSS variables, fonts (Space Grotesk +
+                                Inter via Google Fonts), keyframe animations, utility classes like
+                                <code>.glass-card</code>, <code>.btn</code>, <code>.reveal</code>.</p>
+                            <p><code>client/src/styles/global.css</code></p>
+                        </div>
+                    </div>
+
+                    <div class="flow-row">
+                        <div class="flow-connector">
+                            <div class="flow-dot"></div>
+                            <div class="vline"></div>
+                        </div>
+                        <div class="flow-card">
+                            <h4>5. Each Component <span class="tag tag-blue">Section</span></h4>
+                            <p>Every component lives in its own folder: <code>Navbar/Navbar.jsx</code> +
+                                <code>Navbar.css</code>. The <code>.css</code> uses the tokens from
+                                <code>global.css</code>. No component imports another component's CSS.</p>
+                            <p>Components with scroll animations have elements with <code>className="reveal"</code> —
+                                these get the <code>.visible</code> class added by <code>useScrollReveal</code> when
+                                they enter the viewport.</p>
+                        </div>
+                    </div>
+
+                    <div class="flow-row">
+                        <div class="flow-connector">
+                            <div class="flow-dot green"></div>
+                        </div>
+                        <div class="flow-card">
+                            <h4>6. Contact.jsx → api.js <span class="tag tag-coral">API Call</span></h4>
+                            <p>When form is submitted, it calls <code>submitContactForm(data)</code> from
+                                <code>services/api.js</code>, which sends a <code>POST /api/contact</code> to the
+                                backend via Axios.</p>
+                            <p><code>client/src/services/api.js</code></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BACKEND FLOW ────────────────────────────────────────── -->
+            <section id="backend-flow">
+                <h2>⚡ Backend Code Flow</h2>
+                <p>When you run <code>node server.js</code>, here is the startup sequence:</p>
+
+                <div class="flow">
+                    <div class="flow-row">
+                        <div class="flow-connector">
+                            <div class="flow-dot coral"></div>
+                            <div class="vline"></div>
+                        </div>
+                        <div class="flow-card">
+                            <h4>1. server.js <span class="tag tag-coral">Entry Point</span></h4>
+                            <p>Loads <code>.env</code> via <code>dotenv</code>, imports the Express app, and calls
+                                <code>app.listen(PORT)</code> to start the server on port 5000.</p>
+                            <p><code>server/server.js</code></p>
+                        </div>
+                    </div>
+
+                    <div class="flow-row">
+                        <div class="flow-connector">
+                            <div class="flow-dot coral"></div>
+                            <div class="vline"></div>
+                        </div>
+                        <div class="flow-card">
+                            <h4>2. app.js <span class="tag tag-coral">Express App</span></h4>
+                            <p>Sets up: <code>helmet()</code> for HTTP security headers, <code>cors()</code> to allow
+                                requests from <code>localhost:5173</code>, <code>express.json()</code> to parse request
+                                bodies. Then mounts <code>/api/contact</code> route and the global error handler.</p>
+                            <p><code>server/src/app.js</code></p>
+                        </div>
+                    </div>
+
+                    <div class="flow-row">
+                        <div class="flow-connector">
+                            <div class="flow-dot coral"></div>
+                            <div class="vline"></div>
+                        </div>
+                        <div class="flow-card">
+                            <h4>3. config/db.js <span class="tag tag-coral">DB Connection</span></h4>
+                            <p>Creates a <code>pg.Pool</code> using credentials from <code>.env</code>. Tries to connect
+                                — if PostgreSQL isn't installed yet, logs a warning but doesn't crash the server.</p>
+                            <p><code>server/src/config/db.js</code></p>
+                        </div>
+                    </div>
+
+                    <div class="flow-row">
+                        <div class="flow-connector">
+                            <div class="flow-dot coral"></div>
+                            <div class="vline"></div>
+                        </div>
+                        <div class="flow-card">
+                            <h4>4. routes/contact.js <span class="tag tag-coral">Route</span></h4>
+                            <p>Defines <code>POST /api/contact</code>. Runs 3 validators (name, email, message) via
+                                <code>express-validator</code> before calling the controller.</p>
+                            <p><code>server/src/routes/contact.js</code></p>
+                        </div>
+                    </div>
+
+                    <div class="flow-row">
+                        <div class="flow-connector">
+                            <div class="flow-dot coral"></div>
+                            <div class="vline"></div>
+                        </div>
+                        <div class="flow-card">
+                            <h4>5. controllers/contactController.js <span class="tag tag-coral">Handler</span></h4>
+                            <p>Checks validation results, then runs an SQL <code>INSERT INTO contacts ...</code> using
+                                the <code>pg.Pool</code> from <code>db.js</code>. Returns <code>201 Created</code> on
+                                success.</p>
+                            <p><code>server/src/controllers/contactController.js</code></p>
+                        </div>
+                    </div>
+
+                    <div class="flow-row">
+                        <div class="flow-connector">
+                            <div class="flow-dot green"></div>
+                        </div>
+                        <div class="flow-card">
+                            <h4>6. middleware/errorHandler.js <span class="tag tag-green">Safety Net</span></h4>
+                            <p>Any error passed via <code>next(err)</code> lands here. Returns a consistent JSON error
+                                response so the API never crashes silently.</p>
+                            <p><code>server/src/middleware/errorHandler.js</code></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API FLOW ─────────────────────────────────────────────── -->
+            <section id="api-flow">
+                <h2>🔄 Contact Form → API → Database Flow</h2>
+                <p>End-to-end journey of a contact form submission:</p>
+
+                <div class="card">
+                    <table style="margin:0">
+                        <tr>
+                            <th>#</th>
+                            <th>Who</th>
+                            <th>What happens</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>User fills form</td>
+                            <td>Types name, email, message in <code>Contact.jsx</code></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Contact.jsx</td>
+                            <td>On submit → calls <code>submitContactForm()</code> from <code>api.js</code></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Axios (api.js)</td>
+                            <td>Sends <code>POST http://localhost:5000/api/contact</code> with JSON body</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Express routes</td>
+                            <td><code>contact.js</code> validates name/email/message with <code>express-validator</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Controller</td>
+                            <td><code>contactController.js</code> runs
+                                <code>INSERT INTO contacts (name, email, message)</code></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>PostgreSQL</td>
+                            <td>Saves the row, returns <code>id</code> and <code>created_at</code></td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>Response → UI</td>
+                            <td>Backend returns <code>201 { success: true }</code>, form shows green success toast</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="alert alert-tip">
+                    <strong>Tip:</strong> You can test the API directly using a tool like Postman or your browser's
+                    console:<br>
+                    <code>POST http://localhost:5000/api/contact</code> with body
+                    <code>{"name":"Test","email":"a@b.com","message":"Hello there!"}</code>
+                </div>
+            </section>
+
+            <!-- DB SETUP ─────────────────────────────────────────────── -->
+            <section id="db-setup">
+                <h2>🐘 PostgreSQL Setup on Your Machine</h2>
+                <p>PostgreSQL is <strong>not required to run the website</strong> — only needed to save contact form
+                    submissions. Follow these steps when ready:</p>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <h4>Download & Install PostgreSQL</h4>
+                            <p>Go to the official site and download the Windows installer (select latest stable version,
+                                e.g. 16.x):</p>
+                            <p>👉 <a href="https://www.postgresql.org/download/windows/" target="_blank"
+                                    style="color:var(--accent)">https://www.postgresql.org/download/windows/</a></p>
+                            <p>During install: set a <strong>password for the <code>postgres</code> user</strong> —
+                                remember this, you'll need it. Default port is <strong>5432</strong>. Install all
+                                components including pgAdmin 4.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <h4>Update server/.env with your password</h4>
+                            <p>Open <code>server/.env</code> and set your password:</p>
+                            <pre><code>DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=<span class="str">your_password_here</span>
+DB_NAME=portfolio_db</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <div class="step-body">
+                            <h4>Create the database</h4>
+                            <p>Open <strong>pgAdmin 4</strong> (installed with PostgreSQL) → right-click "Databases" →
+                                Create → type <code>portfolio_db</code>.</p>
+                            <p><strong>Or</strong> via PowerShell (psql must be in PATH):</p>
+                            <pre><code><span class="fn">psql</span> -U postgres -c <span class="str">"CREATE DATABASE portfolio_db;"</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-num">4</div>
+                        <div class="step-body">
+                            <h4>Run the migration (create the contacts table)</h4>
+                            <p>This creates the table that stores contact form submissions:</p>
+                            <pre><code><span class="fn">psql</span> -U postgres -d portfolio_db -f server/db/migrations/001_create_contacts.sql</code></pre>
+                            <p>The SQL creates a simple table:</p>
+                            <pre><code><span class="kw">CREATE TABLE</span> contacts (
+  id         SERIAL PRIMARY KEY,
+  name       VARCHAR(100),
+  email      VARCHAR(150),
+  message    TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-num">5</div>
+                        <div class="step-body">
+                            <h4>Restart the backend server</h4>
+                            <p>Stop and re-run the backend. You should see:</p>
+                            <pre><code><span class="fn">✅ PostgreSQL connected successfully</span>
+<span class="fn">✅ Server running on http://localhost:5000</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DB ACCESS ────────────────────────────────────────────── -->
+            <section id="db-access">
+                <h2>🔍 Viewing Your Database Data</h2>
+
+                <h3>Option A — pgAdmin 4 (GUI, easiest)</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <p>Open <strong>pgAdmin 4</strong> → expand <strong>Servers → PostgreSQL</strong> →
+                                <strong>Databases → portfolio_db → Schemas → Tables → contacts</strong></p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <p>Right-click <code>contacts</code> → <strong>"View/Edit Data"</strong> → <strong>"All
+                                    Rows"</strong> — you'll see every form submission in a spreadsheet view.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <h3>Option B — psql Terminal (command line)</h3>
+                <pre><code><span class="cm"># Connect to the database</span>
+<span class="fn">psql</span> -U postgres -d portfolio_db
+
+<span class="cm"># Inside psql shell:</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> contacts;           <span class="cm">-- view all messages</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> contacts <span class="kw">ORDER BY</span> created_at <span class="kw">DESC</span>;  <span class="cm">-- newest first</span>
+\q                                  <span class="cm">-- exit psql</span></code></pre>
+
+                <div class="divider"></div>
+
+                <h3>Option C — VS Code Extension</h3>
+                <p>Install the <strong>"PostgreSQL" extension by Chris Kolkman</strong> in VS Code. Add a connection
+                    with <code>localhost:5432 / postgres / your_password / portfolio_db</code>. You can then browse
+                    tables and run queries inside VS Code.</p>
+            </section>
+
+            <!-- ENV VARS ─────────────────────────────────────────────── -->
+            <section id="env-vars">
+                <h2>🔑 Environment Variables</h2>
+
+                <h3 style="margin-bottom:.75rem">server/.env</h3>
+                <table>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Default</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>PORT</td>
+                        <td>5000</td>
+                        <td>Port the Express server listens on</td>
+                    </tr>
+                    <tr>
+                        <td>DB_HOST</td>
+                        <td>localhost</td>
+                        <td>PostgreSQL server hostname</td>
+                    </tr>
+                    <tr>
+                        <td>DB_PORT</td>
+                        <td>5432</td>
+                        <td>PostgreSQL port</td>
+                    </tr>
+                    <tr>
+                        <td>DB_USER</td>
+                        <td>postgres</td>
+                        <td>PostgreSQL username</td>
+                    </tr>
+                    <tr>
+                        <td>DB_PASSWORD</td>
+                        <td>postgres</td>
+                        <td>⚠️ Change to your actual password</td>
+                    </tr>
+                    <tr>
+                        <td>DB_NAME</td>
+                        <td>portfolio_db</td>
+                        <td>Database name</td>
+                    </tr>
+                    <tr>
+                        <td>CLIENT_URL</td>
+                        <td>http://localhost:5173</td>
+                        <td>Allowed CORS origin</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-bottom:.75rem;margin-top:1.5rem">client/.env</h3>
+                <table>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Default</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>VITE_API_URL</td>
+                        <td>http://localhost:5000/api</td>
+                        <td>Backend API base URL used by Axios</td>
+                    </tr>
+                </table>
+
+                <div class="alert alert-warn">
+                    <strong>Never commit <code>.env</code> files to GitHub.</strong> Add them to
+                    <code>.gitignore</code>. Share settings via <code>.env.example</code> instead.
+                </div>
+            </section>
+
+            <!-- COMMANDS ────────────────────────────────────────────── -->
+            <section id="commands">
+                <h2>💻 Dev Commands Cheat Sheet</h2>
+
+                <table>
+                    <tr>
+                        <th>Where</th>
+                        <th>Command</th>
+                        <th>What it does</th>
+                    </tr>
+                    <tr>
+                        <td>client/</td>
+                        <td><code>npm run dev</code></td>
+                        <td>Start Vite dev server (hot reload) → localhost:5173</td>
+                    </tr>
+                    <tr>
+                        <td>client/</td>
+                        <td><code>npm run build</code></td>
+                        <td>Build production bundle to <code>dist/</code></td>
+                    </tr>
+                    <tr>
+                        <td>server/</td>
+                        <td><code>npm run dev</code></td>
+                        <td>Start backend with nodemon (auto-restart on save)</td>
+                    </tr>
+                    <tr>
+                        <td>server/</td>
+                        <td><code>npm start</code></td>
+                        <td>Start backend without nodemon (production)</td>
+                    </tr>
+                    <tr>
+                        <td>psql</td>
+                        <td><code>psql -U postgres -d portfolio_db</code></td>
+                        <td>Open DB shell</td>
+                    </tr>
+                    <tr>
+                        <td>psql</td>
+                        <td><code>\dt</code></td>
+                        <td>List all tables in current database</td>
+                    </tr>
+                    <tr>
+                        <td>psql</td>
+                        <td><code>SELECT * FROM contacts;</code></td>
+                        <td>View all contact form submissions</td>
+                    </tr>
+                    <tr>
+                        <td>psql</td>
+                        <td><code>\q</code></td>
+                        <td>Exit psql shell</td>
+                    </tr>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Active nav highlighting based on scroll -->
+    <script>
+        const links = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section[id]');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    links.forEach(l => l.classList.remove('active'));
+                    const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+                    if (active) active.classList.add('active');
+                }
+            });
+        }, { threshold: 0.4 });
+
+        sections.forEach(s => observer.observe(s));
+    </script>
+
+</body>
+
+</html>
